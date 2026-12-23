@@ -1,0 +1,29 @@
+<main>
+  {{{logo}}}
+  <h1>{{name}}</h1>
+  <p>{{intro}}</p>
+  <div class="notice" role="status">{{notice}}</div>
+  <form action="https://duckduckgo.com/">
+    <input class="search" name="q" aria-label="Search DuckDuckGo" placeholder="Search DuckDuckGo" autocomplete="off" autofocus>
+  </form>
+  <dl>
+    <div><dt>Connection</dt><dd>{{route}}</dd></div>
+    <div><dt>Region</dt><dd>{{place}}</dd></div>
+    <div><dt>Timezone</dt><dd>{{timezone}}</dd></div>
+    <div><dt>Languages</dt><dd>{{languages}}</dd></div>
+    <div><dt>Window</dt><dd>{{window}}</dd></div>
+  </dl>
+</main>
+<aside>
+  <section>
+    <h2>{{route}}</h2>
+    <p>Change country without losing your tabs or becoming someone else.</p>
+    <a class="button" href="countries">Choose a country</a>
+  </section>
+  <section>
+    <h2>Saved profiles</h2>
+    <form method="post" action="open"><ul>{{{profiles}}}</ul></form>
+    {{{save}}}
+  </section>
+  <form method="post" action="open"><button>Open a window as someone new</button></form>
+</aside>

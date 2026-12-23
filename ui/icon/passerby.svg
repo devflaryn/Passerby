@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <!-- Passerby: someone walking past a street lamp. The echoes behind are the
+       people they were in earlier sessions. -->
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3157"/>
+      <stop offset="1" stop-color="#1a1730"/>
+    </linearGradient>
+    <linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd98f"/>
+      <stop offset="1" stop-color="#f0a35c"/>
+    </linearGradient>
+    <clipPath id="tile"><rect x="24" y="24" width="464" height="464" rx="106"/></clipPath>
+    <!-- The figure, drawn around the point between its feet, walking right. -->
+    <g id="walker">
+      <path d="M-34-62C-44-40-58-22-80-8c-5 3-5 9-1 13l10 9c4 3 8 3 12 0C-34-6-18-30-6-58Z"/>
+      <path d="M0-62C12-40 24-22 34-6c3 5 3 8 2 14-1 4 2 7 6 7h40c7 0 8-8 3-12L66-8C52-26 44-44 38-66Z"/>
+      <path d="M-24-226c-18 8-28 26-33 50l-29 116c-2 7 2 12 8 14 40 11 96 10 128-3 6-2 9-7 7-14L40-172c-4-26-10-44-26-54Z"/>
+      <path d="M-26-232c-4 14 4 26 20 28 20 3 34-6 36-22l3-22h-54Z"/>
+      <path d="M-58-252c18-8 38-12 60-12s44 6 62 16c6 4 4 11-3 11-38-3-78-4-115-1-9 1-12-10-4-14Z"/>
+      <path d="M-32-256c-2-22 0-40 10-50 7-7 15-4 22 0 8-6 18-7 24 1 8 10 12 28 12 51-22-7-46-8-68-2Z"/>
+    </g>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="url(#night)"/>
+    <circle cx="318" cy="200" r="132" fill="url(#lamp)"/>
+    <path d="M0 424c150-20 340-22 512-6v94H0Z" fill="#12101f"/>
+    <use xlink:href="#walker" transform="translate(142 420)" fill="#2f8f8b"/>
+    <use xlink:href="#walker" transform="translate(222 424)" fill="#d9674e"/>
+    <g transform="translate(310 428)">
+      <use xlink:href="#walker" fill="#fbf3e4"/>
+      <g fill="none" stroke="#1f1b36" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-31-262c21-5 44-4 66 2" stroke="#d9674e" stroke-width="11" stroke-linecap="butt"/>
+        <path d="M8-200c12 40 17 92 15 150"/>
+        <path d="M-22-176c-8 26-12 52-6 74 8 4 18 5 28 2"/>
+      </g>
+    </g>
+  </g>
+</svg>

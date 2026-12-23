@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+Passerby.app/
+Passerby.cmd
+passerby.desktop
+shot.png
+tests/shot.py
+tunnel/target/
+cookies*.json

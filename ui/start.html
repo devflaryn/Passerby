@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- Frame and style of the start page. passerby/control.py serves it with one view
+     inside: home, choose, countries or busy (.html). It fills in the names in braces:
+     two braces hold escaped text, three hold ready-made HTML. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+{{{refresh}}}
+<title>{{name}}</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --sheet: light-dark(oklch(98.5% 0.008 {{hue}}), oklch(20% 0.018 {{hue}}));
+    --raised: light-dark(oklch(95% 0.016 {{hue}}), oklch(26% 0.024 {{hue}}));
+    --ink: light-dark(oklch(27% 0.035 {{hue}}), oklch(93% 0.012 {{hue}}));
+    --quiet: light-dark(oklch(48% 0.035 {{hue}}), oklch(72% 0.025 {{hue}}));
+    --line: light-dark(oklch(85% 0.025 {{hue}}), oklch(35% 0.025 {{hue}}));
+    --mark: light-dark(oklch(50% 0.12 {{hue}}), oklch(78% 0.11 {{hue}}));
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--sheet); color: var(--ink);
+         font: 16px/1.5 system-ui, sans-serif; display: grid; align-content: center;
+         grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr); gap: 3rem 6vw; padding: 6vh 7vw; }
+  svg { width: 4.5rem; height: 4.5rem; display: block; margin: 0 0 1.5rem -.25rem; }
+  h1 { margin: 0; font-size: clamp(2.75rem, 7vw, 5rem); font-weight: 650; line-height: 1; letter-spacing: -.035em; }
+  h2 { margin: 0 0 .75rem; font-size: 1.125rem; font-weight: 600; }
+  p { margin: 1rem 0 2rem; color: var(--quiet); max-width: 34rem; }
+  .notice { color: var(--ink); background: var(--raised); border-radius: 8px; padding: .75rem 1rem; margin: 0 0 2rem; }
+  .notice:empty { display: none; }
+  input, button { font: inherit; color: inherit; }
+  .search { width: 100%; padding: .75rem 0; border: 0; border-bottom: 2px solid var(--line); border-radius: 0;
+            background: none; font-size: 1.25rem; }
+  input::placeholder { color: var(--quiet); opacity: 1; }
+  .search:focus { outline: 0; border-color: var(--mark); }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem 2rem; margin: 2.25rem 0 0; }
+  dt, small, label { color: var(--quiet); font-size: .875rem; }
+  dd { margin: 0; }
+  aside { display: grid; align-content: center; gap: 2.25rem; }
+  ul { list-style: none; margin: 0; padding: 0; max-height: 40vh; overflow: auto; }
+  li { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-items: center; padding: .625rem 0;
+       border-top: 1px solid var(--line); }
+  li b { font-weight: 600; } li b::before { content: ""; display: inline-block; width: .625rem; height: .625rem;
+       border-radius: 50%; margin-right: .5rem; background: oklch(65% .12 var(--hue)); }
+  li small { grid-row: 2; } li button, li span { grid-column: 2; grid-row: 1 / 3; color: var(--quiet); }
+  li.none { color: var(--quiet); display: block; }
+  button, .button, .save input { border: 1px solid var(--line); border-radius: 8px; background: var(--raised);
+       padding: .4rem .875rem; min-height: 2.5rem; }
+  button { cursor: pointer; color: var(--ink) !important; } button:hover, .button:hover { border-color: var(--mark); }
+  :is(button, .button, .save input):focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+  .save span { display: flex; gap: .5rem; margin-top: .375rem; }
+  .save input { flex: 1; min-width: 0; }
+  .button { display: inline-block; color: var(--ink); text-decoration: none; }
+  aside p { margin: 0 0 .875rem; }
+  .wide { grid-column: 1 / -1; width: 100%; max-width: 64rem; margin: 0 auto; }
+  .narrow { max-width: 34rem; } .narrow ul { margin-bottom: 1.5rem; max-height: 50vh; }
+  .wide h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+  .countries { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .625rem; margin-bottom: 2rem; }
+  .countries button { display: grid; text-align: left; padding: .625rem 1rem; } .countries b { font-weight: 600; }
+  button:disabled { cursor: default; border-color: var(--mark); background: none; }
+  progress { width: 100%; height: .375rem; accent-color: var(--mark); }
+  @media (max-width: 52rem) { body { grid-template-columns: minmax(0, 1fr); } }
+</style>
+{{{view}}}
+</html>

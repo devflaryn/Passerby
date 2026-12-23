@@ -1,0 +1,8 @@
+/* Styles for Firefox's own built-in pages. NEVER style websites here: a site
+ * can measure the difference, which would make every session identifiable.
+ * That includes about:blank, which websites embed. */
+@import url("persona.css");
+
+@-moz-document url("about:newtab"), url("about:home") {
+  :root { background: light-dark(oklch(98.5% 0.008 var(--pb-hue)), oklch(20% 0.018 var(--pb-hue))); }
+}
