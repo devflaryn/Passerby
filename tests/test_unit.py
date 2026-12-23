@@ -211,6 +211,17 @@ class Commands(Isolated):
         with mock.patch.object(runtime, "write_policies"), self.assertRaises(ValueError):
             session.run("auto", name="../../etc")
 
+    def test_policies_are_written_only_when_they_change(self):
+        # macOS forbids changing an app that has already run.
+        target = self.data / "distribution/policies.json"
+        with mock.patch.object(runtime, "policies_path", return_value=target):
+            runtime.write_policies("1.0", True)
+            with mock.patch.object(Path, "write_text", side_effect=PermissionError):
+                runtime.write_policies("1.0", True)
+                with mock.patch.object(sys, "platform", "darwin"), \
+                        self.assertRaisesRegex(RuntimeError, "App Management"):
+                    runtime.write_policies("1.0", False)
+
 
 if __name__ == "__main__":
     unittest.main()

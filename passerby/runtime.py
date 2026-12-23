@@ -200,6 +200,17 @@ def write_policies(version, terms_accepted):
     if terms_accepted:
         rules["SkipTermsOfUse"] = True
     target = policies_path(version)
-    target.parent.mkdir(exist_ok=True)
-    target.write_text(json.dumps(policies, indent=2), "utf-8")
+    text = json.dumps(policies, indent=2)
+    # macOS may forbid changing an app that has already run, so write only when needed.
+    if target.exists() and target.read_text("utf-8") == text:
+        return
+    try:
+        target.parent.mkdir(exist_ok=True)
+        target.write_text(text, "utf-8")
+    except PermissionError as error:
+        if sys.platform != "darwin":
+            raise
+        raise RuntimeError(
+            "macOS blocked a change to Passerby's Firefox copy. In System Settings > Privacy & "
+            "Security > App Management, allow the app you started this from, then try again.") from error
 

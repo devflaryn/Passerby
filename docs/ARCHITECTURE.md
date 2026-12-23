@@ -6,7 +6,7 @@
    asks about Firefox's terms of use.
 2. `session.run` deletes throwaway sessions left by a crash. If nothing is running,
    it also removes old Firefox versions and refreshes the name and icon.
-3. `runtime.write_policies` renders `settings/policies.json` into our Firefox copy.
+3. `runtime.write_policies` renders `settings/policies.json` into our Firefox copy, if it changed.
 4. `persona.create` invents a person. A saved profile reuses its own.
 5. With a VPN, `vpn.Tunnel` connects first. If it cannot, nothing opens.
 6. `control.Control` starts the server behind the start page.
